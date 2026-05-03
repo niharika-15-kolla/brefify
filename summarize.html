@@ -402,23 +402,27 @@
         }
 
         function processAnalysis(input) {
-            const lowInput = input.toLowerCase();
-            const mode = document.getElementById('modeSelect').value;
+            function generateDummyResponse(input) {
+    const mode = document.getElementById('modeSelect').value;
+    const priorityTag = document.getElementById('priorityTag');
+    
+    if (input.toLowerCase().includes('urgent') || input.toLowerCase().includes('asap')) {
+        priorityTag.innerText = "🔴 URGENT";
+        priorityTag.style.background = "var(--urgent)";
+    } else {
+        priorityTag.innerText = "🟡 IMPORTANT";
+        priorityTag.style.background = "var(--important)";
+    }
 
-            // 1. IMPROVED PRIORITY LOGIC
-            const priorityTag = document.getElementById('priorityTag');
-            const isUrgent = /(urgent|asap|immediately|critical|emergency|by tonight|by tomorrow)/i.test(input);
-            const isImportant = /(important|action required|review|meeting|attention|signed|budget)/i.test(input);
+    const summaryText = document.getElementById('summaryText');
+    if(mode === 'ultra-short') {
+        summaryText.innerText = "Project sync scheduled for Friday. Documents must be signed before the meeting starts.";
+    } else {
+        summaryText.innerText = "The sender is requesting a comprehensive review of the Q4 strategy. There is a specific focus on budget reallocation and the upcoming hiring freeze in the engineering department.";
+    }
 
-            if (isUrgent) {
-                priorityTag.innerText = "🔴 URGENT";
-                priorityTag.style.background = "var(--urgent)";
-            } else if (isImportant) {
-                priorityTag.innerText = "🟡 IMPORTANT";
-                priorityTag.style.background = "var(--important)";
-            } else {
-                priorityTag.innerText = "🟢 FYI / LOW";
-                priorityTag.style.background = "var(--fyi)";
+    document.getElementById('toneText').innerText = "Tone: Professional / Firm";
+}
             }
 
             // 2. TONE LOGIC
